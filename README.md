@@ -293,7 +293,38 @@ python -m pytest -q tests
 
 # Regenerar diagramas Mermaid y métricas desde las trazas
 python agentes/agente/traza.py
+```
 
+## Laboratorio 11 — Servidor MCP (`rutasit`) y Conexión con Agente
+
+Exposición del dominio **RutaSIT Arequipa** mediante **Model Context Protocol (MCP)** sobre transporte `stdio` (`mcp 2.3.0`), manteniendo el principio de mínimo privilegio y aprobación humana para operaciones de escritura.
+
+### Estructura del módulo MCP
+- `agentes/mcp/diseno/catalogo-mcp.md`: Especificación de las 4 herramientas (`buses_en_ruta`, `paraderos_de_ruta`, `tiempo_llegada`, `reportar_desvio`), 3 recursos (`rutasit://rutas`, `rutasit://reglas`, `rutasit://adr/{numero}`) y 1 prompt (`aviso_a_usuarios`).
+- `agentes/mcp/servidor_mcp/rutasit_mcp.py`: Servidor MCP en Python con salidas estructuradas (`structured_content`), validación estricta de rutas/paraderos y escritura *append-only* en `reportes/desvios/DESVIO-NN.md`.
+- `agentes/mcp/cliente/explorar.py` y `espia.py`: Cliente explorador y proxy JSON-RPC que registra cada mensaje en `agentes/mcp/trazas/mcp_trafico.jsonl`.
+- `agentes/mcp/agente/herramientas_mcp.py` y `ejecutar_agente_mcp.py`: Patrón *Adapter* y `PoliticaMCP` que conectan el núcleo síncrono del Lab 10 al servidor MCP sin modificar `nucleo.py` ni `contrato.py`.
+- `agentes/mcp/pruebas/`: Suite de contrato (`test_servidor_mcp.py`, 9 pruebas), integración (`test_agente_mcp.py`, 7 pruebas) y evidencias de MCP Inspector (`inspector.md`).
+- `.vscode/mcp.json` y `agentes/mcp/uso-en-host.md`: Configuración y registro de consultas ejecutadas en VS Code + GitHub Copilot (Modo Agente).
+- `docs/architecture/adr/009-integracion-mcp-rutasit.md` y `agentes/mcp/bitacora-lab11.md`: Decisión arquitectónica y bitácora de ingeniería.
+
+### Comandos de ejecución y verificación
+
+```bash
+# 1. Ejecutar pruebas de contrato e integración MCP (16 pruebas)
+python -m pytest -q agentes/mcp/pruebas
+
+# 2. Ejecutar suite completa del proyecto (182 pruebas)
+python -m pytest -q
+
+# 3. Inspeccionar servidor visualmente con MCP Inspector
+npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/rutasit_mcp.py
+
+# 4. Ejecutar agente del Lab 10 vía MCP con espía JSON-RPC y aprobación humana
+python agentes/mcp/agente/ejecutar_agente_mcp.py
+
+# 5. Generar análisis de traza JSON-RPC y diagrama de secuencia
+python agentes/mcp/cliente/traza_mcp.py
 
 
 ## Reflexión sobre el uso de la IA
