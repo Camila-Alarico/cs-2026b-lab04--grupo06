@@ -16,7 +16,7 @@ Regla: el agente propone; el contrato y la política filtran; el humano aprueba.
 | Ejercicio | Qué se midió | Resultado |
 |---|---|---|
 | E2 — issue 1, agente único sin mapa ni notas | pasos / bloqueos / rechazos de contrato / contexto | 7 / 0 / 0 / 17 504 caracteres. Herramientas: `leer_archivo`, `editar_archivo`, `ejecutar_pruebas`. |
-| E4 — issue 3, agente único con `mapa_repo` y notas | pasos | 11, con `mapa_repo`, `buscar`, `anotar`, `leer_notas`. Otro issue y más herramientas: no prueba por sí solo que el mapa ahorre pasos. |
+| E4 — issue 3, agente único con `mapa_repo` y notas | pasos | 10 (17 596 caracteres), con `mapa_repo`, `buscar`, `anotar`, `leer_notas`. Otro issue y más herramientas: no prueba por sí solo que el mapa ahorre pasos. |
 | E5 — issue 2, agente único | acciones / contexto | 6 / 12 084 caracteres. |
 | E5 — issue 2, actor-crítico | acciones / contexto | 8 / 27 468 caracteres en total (máx. 17 120 por agente). El revisor **aprobó** un diff que lanzaba `AttributeError` en `obtener_paraderos_ordenados()`; lo detectó el humano. |
 
