@@ -1,0 +1,1 @@
+{"paso": 5, "accion": "reportar_desvio", "args": {"id_viaje": "V3", "descripcion": "Viaje V3 de la ruta R1 detectado en estado DESVIADO; ETA hacia Puente Grau (P3) figura como NO_DISPONIBLE."}, "respuesta": "aprobada"}
